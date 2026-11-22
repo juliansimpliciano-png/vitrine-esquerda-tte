@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vitrine da Esquerda de Taubaté — Esquerda ajuda Esquerda</title>
+  <title>Vitrine da Esquerda — Esquerda ajuda Esquerda</title>
   
   <!-- PWA & Mobile App Meta Tags -->
   <link rel="manifest" href="manifest.json">
@@ -118,7 +118,7 @@
       </div>
     </div>
 
-    <!-- Linha inferior fina exclusiva para o ícone branco ★ Vitrine da Esquerda de Taubaté (+ Coroa no celular) -->
+    <!-- Linha inferior fina exclusiva para o ícone branco ★ Vitrine da Esquerda (+ Coroa no celular) -->
     <div class="bg-red-900/55 border-t border-red-700/50">
       <div class="max-w-6xl mx-auto px-3 sm:px-4 py-1 flex items-center justify-between gap-2">
         <button type="button" onclick="switchToCatalog()" class="flex items-center gap-2 text-left cursor-pointer group py-0.5 min-w-0" title="Voltar para o Catálogo Público">
@@ -127,7 +127,7 @@
           </div>
           <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0 min-w-0">
             <h1 class="font-extrabold text-xs sm:text-sm tracking-tight leading-none text-white">
-              Vitrine da Esquerda de Taubaté
+              Vitrine da Esquerda
             </h1>
             <span class="text-[9px] sm:text-[10px] text-red-200 uppercase font-semibold tracking-wider leading-none">
               • Esquerda ajuda Esquerda
@@ -150,7 +150,7 @@
   <section class="bg-gradient-to-b from-red-800 to-red-900 text-white py-8 px-4 text-center">
     <div class="max-w-3xl mx-auto space-y-2.5">
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-700/60 border border-red-500/30 text-xs font-medium text-red-100">
-        <span>✊</span> Economia Popular & Apoio Mútuo em Taubaté
+        <span>✊</span> Economia Popular & Apoio Mútuo no Brasil
       </div>
       <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
         Compre e contrate de quem fortalece a nossa rede
@@ -184,17 +184,40 @@
           <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         </div>
 
-        <!-- Filtro por Cidade e Ordenação Democrática -->
+        <!-- Filtro por Estado, Cidade (condicional) e Ordenação Democrática -->
         <div class="sm:col-span-6 flex flex-wrap items-center gap-2">
-          <select id="cityFilter" class="flex-1 py-2.5 px-3 rounded-xl border border-stone-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-600 bg-stone-50/70 text-stone-700 font-medium">
-            <option value="todas">Todas as Cidades</option>
-            <option value="Taubaté">Taubaté</option>
-            <option value="Tremembé">Tremembé</option>
-            <option value="Pindamonhangaba">Pindamonhangaba</option>
-            <option value="São José dos Campos">São José dos Campos</option>
-            <option value="Jacareí">Jacareí</option>
-            <option value="Caçapava">Caçapava</option>
-            <option value="Ubatuba">Ubatuba</option>
+          <select id="stateFilter" class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl border border-stone-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-600 bg-stone-50/70 text-stone-700 font-medium">
+            <option value="todos">Estado</option>
+            <option value="AC">Acre (AC)</option>
+            <option value="AL">Alagoas (AL)</option>
+            <option value="AP">Amapá (AP)</option>
+            <option value="AM">Amazonas (AM)</option>
+            <option value="BA">Bahia (BA)</option>
+            <option value="CE">Ceará (CE)</option>
+            <option value="DF">Distrito Federal (DF)</option>
+            <option value="ES">Espírito Santo (ES)</option>
+            <option value="GO">Goiás (GO)</option>
+            <option value="MA">Maranhão (MA)</option>
+            <option value="MT">Mato Grosso (MT)</option>
+            <option value="MS">Mato Grosso do Sul (MS)</option>
+            <option value="MG">Minas Gerais (MG)</option>
+            <option value="PA">Pará (PA)</option>
+            <option value="PB">Paraíba (PB)</option>
+            <option value="PR">Paraná (PR)</option>
+            <option value="PE">Pernambuco (PE)</option>
+            <option value="PI">Piauí (PI)</option>
+            <option value="RJ">Rio de Janeiro (RJ)</option>
+            <option value="RN">Rio Grande do Norte (RN)</option>
+            <option value="RS">Rio Grande do Sul (RS)</option>
+            <option value="RO">Rondônia (RO)</option>
+            <option value="RR">Roraima (RR)</option>
+            <option value="SC">Santa Catarina (SC)</option>
+            <option value="SP">São Paulo (SP)</option>
+            <option value="SE">Sergipe (SE)</option>
+            <option value="TO">Tocantins (TO)</option>
+          </select>
+          <select id="cityFilter" class="hidden flex-1 min-w-[140px] py-2.5 px-3 rounded-xl border border-stone-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-600 bg-stone-50/70 text-stone-700 font-medium">
+            <option value="todas">Cidade</option>
           </select>
 
           <!-- Ordenação Democrática -->
@@ -561,21 +584,49 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Cidade *</label>
-            <select id="inputCidade" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-600 bg-stone-50/60 text-stone-700">
-              <option value="Taubaté">Taubaté</option>
-              <option value="Tremembé">Tremembé</option>
-              <option value="Pindamonhangaba">Pindamonhangaba</option>
-              <option value="São José dos Campos">São José dos Campos</option>
-              <option value="Jacareí">Jacareí</option>
-              <option value="Caçapava">Caçapava</option>
-              <option value="Ubatuba">Ubatuba</option>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Estado (UF) *</label>
+            <select id="inputEstado" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-600 bg-stone-50/60 text-stone-700">
+              <option value="">Selecione o estado...</option>
+              <option value="AC">Acre (AC)</option>
+              <option value="AL">Alagoas (AL)</option>
+              <option value="AP">Amapá (AP)</option>
+              <option value="AM">Amazonas (AM)</option>
+              <option value="BA">Bahia (BA)</option>
+              <option value="CE">Ceará (CE)</option>
+              <option value="DF">Distrito Federal (DF)</option>
+              <option value="ES">Espírito Santo (ES)</option>
+              <option value="GO">Goiás (GO)</option>
+              <option value="MA">Maranhão (MA)</option>
+              <option value="MT">Mato Grosso (MT)</option>
+              <option value="MS">Mato Grosso do Sul (MS)</option>
+              <option value="MG">Minas Gerais (MG)</option>
+              <option value="PA">Pará (PA)</option>
+              <option value="PB">Paraíba (PB)</option>
+              <option value="PR">Paraná (PR)</option>
+              <option value="PE">Pernambuco (PE)</option>
+              <option value="PI">Piauí (PI)</option>
+              <option value="RJ">Rio de Janeiro (RJ)</option>
+              <option value="RN">Rio Grande do Norte (RN)</option>
+              <option value="RS">Rio Grande do Sul (RS)</option>
+              <option value="RO">Rondônia (RO)</option>
+              <option value="RR">Roraima (RR)</option>
+              <option value="SC">Santa Catarina (SC)</option>
+              <option value="SP">São Paulo (SP)</option>
+              <option value="SE">Sergipe (SE)</option>
+              <option value="TO">Tocantins (TO)</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Bairro (Opcional)</label>
-            <input type="text" id="inputBairro" placeholder="Ex: Quiririm, Centro, Cecap" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-600 bg-stone-50/60">
+          <div id="wrapInputCidade" class="hidden">
+            <label class="block text-xs font-bold text-stone-700 mb-1">Município *</label>
+            <select id="inputCidade" required disabled class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-600 bg-stone-50/60 text-stone-700 disabled:opacity-60">
+              <option value="">Selecione a cidade...</option>
+            </select>
+            <input type="text" id="inputCidadeFallback" placeholder="Digite o nome da cidade" class="hidden w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-600 bg-stone-50/60">
           </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Bairro (Opcional)</label>
+          <input type="text" id="inputBairro" placeholder="Ex: Centro, Vila Mariana, Copacabana" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-600 bg-stone-50/60">
         </div>
 
         <div>
@@ -916,7 +967,7 @@
           </div>
         </div>
 
-        <!-- Prévia do Selo de Oferta Relâmpago -->
+        <!-- Prévia do Selo de Oferta Relâmpago ao escolher 3 dias -->
         <div id="muralFlashBadgePreview" class="rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 p-3 border-2 border-red-700 shadow-xs flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-8 h-8 rounded-xl bg-red-700 text-amber-300 flex items-center justify-center text-base font-black shadow-2xs shrink-0">⚡</span>
@@ -926,8 +977,6 @@
             </div>
           </div>
           <span id="muralFlashBadgeTag" class="px-2 py-1 rounded-lg bg-red-700 text-white text-[10px] font-black uppercase tracking-wider shrink-0">⚡ Relâmpago</span>
-        </div>
-          <span class="px-2 py-1 rounded-lg bg-red-700 text-white text-[10px] font-black uppercase tracking-wider shrink-0">⚡ 3 Dias</span>
         </div>
 
         <div class="pt-2 flex justify-end gap-2">
@@ -946,7 +995,7 @@
 
   <footer class="bg-stone-900 text-stone-400 py-6 text-center text-xs border-t border-stone-800">
     <div class="max-w-6xl mx-auto px-4 space-y-1">
-      <p class="text-stone-200 font-bold">Vitrine da Esquerda de Taubaté — Esquerda ajuda Esquerda</p>
+      <p class="text-stone-200 font-bold">Vitrine da Esquerda — Esquerda ajuda Esquerda</p>
       <p class="text-stone-500">Desenvolvido como ferramenta comunitária aberta para fortalecer os negócios da nossa rede.</p>
     </div>
   </footer>
@@ -1074,6 +1123,7 @@
 
     let negocios = [];
     let currentCategory = 'todas';
+    let currentState = 'todos';
     let currentCity = 'todas';
     let searchQuery = '';
     let currentPhotoBase64 = '';
@@ -1084,7 +1134,110 @@
     const emptyState = document.getElementById('emptyState');
     const counterEl = document.getElementById('counter');
     const searchInput = document.getElementById('searchInput');
+    const stateFilter = document.getElementById('stateFilter');
     const cityFilter = document.getElementById('cityFilter');
+    const inputEstado = document.getElementById('inputEstado');
+    const wrapInputCidade = document.getElementById('wrapInputCidade');
+    const inputCidadeEl = document.getElementById('inputCidade');
+    const inputCidadeFallback = document.getElementById('inputCidadeFallback');
+    const municipiosCache = {};
+
+    function parseCidadeUF(cidadeStr) {
+      const raw = String(cidadeStr || '').trim();
+      const m = raw.match(/^(.+?)\s*-\s*([A-Z]{2})$/);
+      if (m) return { cidade: m[1].trim(), uf: m[2].trim() };
+      return { cidade: raw, uf: raw ? 'SP' : '' };
+    }
+
+    async function fetchMunicipiosIBGE(uf) {
+      if (!uf) return [];
+      if (!municipiosCache[uf]) {
+        const res = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${encodeURIComponent(uf)}/municipios?orderBy=nome`);
+        if (!res.ok) throw new Error('Falha IBGE');
+        const data = await res.json();
+        municipiosCache[uf] = data.map(m => m.nome);
+      }
+      return municipiosCache[uf];
+    }
+
+    async function populateLocationFilters() {
+      if (!stateFilter || !cityFilter) return;
+      if (!currentState || currentState === 'todos') {
+        cityFilter.classList.add('hidden');
+        cityFilter.innerHTML = '<option value="todas">Cidade</option>';
+        currentCity = 'todas';
+        return;
+      }
+
+      cityFilter.classList.remove('hidden');
+      cityFilter.innerHTML = '<option value="todas">Carregando cidades...</option>';
+      try {
+        const lista = await fetchMunicipiosIBGE(currentState);
+        cityFilter.innerHTML = '<option value="todas">Cidade</option>' +
+          lista.map(c => `<option value="${c}">${c}</option>`).join('');
+        cityFilter.value = lista.includes(currentCity) ? currentCity : 'todas';
+        currentCity = cityFilter.value;
+      } catch (err) {
+        const cities = [...new Set(
+          negocios
+            .map(n => parseCidadeUF(n.cidade))
+            .filter(loc => loc.cidade && loc.uf === currentState)
+            .map(loc => loc.cidade)
+        )].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        cityFilter.innerHTML = '<option value="todas">Cidade</option>' +
+          cities.map(c => `<option value="${c}">${c}</option>`).join('');
+        cityFilter.value = cities.includes(currentCity) ? currentCity : 'todas';
+        currentCity = cityFilter.value;
+      }
+    }
+
+    async function carregarMunicipiosPorUF(uf, cidadeSelecionada = '') {
+      if (!inputCidadeEl || !wrapInputCidade) return;
+      inputCidadeFallback.classList.add('hidden');
+      inputCidadeFallback.required = false;
+      inputCidadeEl.classList.remove('hidden');
+      inputCidadeEl.required = true;
+
+      if (!uf) {
+        wrapInputCidade.classList.add('hidden');
+        inputCidadeEl.innerHTML = '<option value="">Selecione a cidade...</option>';
+        inputCidadeEl.disabled = true;
+        return;
+      }
+
+      wrapInputCidade.classList.remove('hidden');
+      inputCidadeEl.disabled = true;
+      inputCidadeEl.innerHTML = '<option value="">Carregando cidades...</option>';
+
+      try {
+        const lista = await fetchMunicipiosIBGE(uf);
+        inputCidadeEl.innerHTML = '<option value="">Selecione a cidade...</option>' +
+          lista.map(nome => `<option value="${nome}">${nome}</option>`).join('');
+        inputCidadeEl.disabled = false;
+
+        if (cidadeSelecionada) {
+          if (!lista.includes(cidadeSelecionada)) {
+            const opt = document.createElement('option');
+            opt.value = cidadeSelecionada;
+            opt.textContent = cidadeSelecionada;
+            inputCidadeEl.appendChild(opt);
+          }
+          inputCidadeEl.value = cidadeSelecionada;
+        }
+      } catch (err) {
+        inputCidadeEl.classList.add('hidden');
+        inputCidadeEl.required = false;
+        inputCidadeFallback.classList.remove('hidden');
+        inputCidadeFallback.required = true;
+        inputCidadeFallback.value = cidadeSelecionada || '';
+      }
+    }
+
+    if (inputEstado) {
+      inputEstado.addEventListener('change', (e) => {
+        carregarMunicipiosPorUF(e.target.value);
+      });
+    }
     const sortFilter = document.getElementById('sortFilter');
     const categoryPills = document.querySelectorAll('.cat-pill');
 
@@ -1190,7 +1343,7 @@
             responsavel: item.Responsavel || '',
             categoria: item.Categoria || 'COMÉRCIO',
             subcategoria: item.Subcategoria || '',
-            cidade: item.Cidade || 'Taubaté',
+            cidade: item.Cidade || '',
             bairro: item.Bairro || '',
             instagram: item.Instagram || '',
             whatsapp: item.WhatsApp || '',
@@ -1201,6 +1354,7 @@
           };
         });
 
+        populateLocationFilters();
         renderCards();
       } catch (e) {
         console.log('Erro de leitura da API Google Sheets:', e);
@@ -1301,15 +1455,17 @@
 
       let filtered = negocios.filter(item => {
         const matchesCategory = currentCategory === 'todas' || item.categoria === currentCategory;
-        const matchesCity = currentCity === 'todas' || item.cidade === currentCity;
+        const loc = parseCidadeUF(item.cidade);
+        const matchesState = currentState === 'todos' || loc.uf === currentState;
+        const matchesCity = currentCity === 'todas' || loc.cidade === currentCity;
         
         const haystack = stripAccents(
-          `${item.nome} ${item.responsavel} ${item.descricao} ${item.categoria} ${item.subcategoria || ''} ${item.instagram} ${item.cidade} ${item.bairro || ''}`
+          `${item.nome} ${item.responsavel} ${item.descricao} ${item.categoria} ${item.subcategoria || ''} ${item.instagram} ${item.cidade} ${loc.uf} ${item.bairro || ''}`
         );
 
         const matchesSearch = terms.length === 0 || terms.every(term => haystack.includes(term));
 
-        return matchesCategory && matchesCity && matchesSearch;
+        return matchesCategory && matchesState && matchesCity && matchesSearch;
       });
 
       // Ordenação Democrática
@@ -1342,7 +1498,7 @@
       cardsGrid.innerHTML = filtered.map(item => {
         const cleanInsta = item.instagram.replace('@', '').trim();
         const cleanWhats = item.whatsapp.replace(/\D/g, '');
-        const whatsUrl = `https://wa.me/55${cleanWhats}?text=Ol%C3%A1!%20Vi%20seu%20contato%20na%20Vitrine%20de%20Taubat%C3%A9%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento.`;
+        const whatsUrl = `https://wa.me/55${cleanWhats}?text=Ol%C3%A1!%20Vi%20seu%20contato%20na%20Vitrine%20da%20Esquerda%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento.`;
         const instaUrl = `https://instagram.com/${cleanInsta}`;
 
         const shareMsg = `🌟 *Indicação de Confiança — ${item.nome}*
@@ -1362,7 +1518,7 @@
           `📸 *Instagram:* https://instagram.com/${cleanInsta}
 
 ` +
-          `✊ _Serviço de confiança e qualidade da nossa região!_`;
+          `✊ _Serviço de confiança e qualidade da nossa rede!_`;
         
         const shareUrl = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
         const cleanNomeEscaped = item.nome.replace(/'/g, "\'");
@@ -1450,6 +1606,15 @@
       searchQuery = e.target.value;
       renderCards();
     });
+
+    if (stateFilter) {
+      stateFilter.addEventListener('change', (e) => {
+        currentState = e.target.value;
+        currentCity = 'todas';
+        populateLocationFilters();
+        renderCards();
+      });
+    }
 
     cityFilter.addEventListener('change', (e) => {
       currentCity = e.target.value;
@@ -1849,7 +2014,11 @@
       }
       document.getElementById('inputInstagram').value = item.instagram.replace('@', '');
       document.getElementById('inputWhatsapp').value = item.whatsapp;
-      document.getElementById('inputCidade').value = item.cidade;
+      const parsedLoc = parseCidadeUF(item.cidade);
+      if (inputEstado) {
+        inputEstado.value = parsedLoc.uf || 'SP';
+        carregarMunicipiosPorUF(inputEstado.value, parsedLoc.cidade);
+      }
       document.getElementById('inputBairro').value = item.bairro || '';
       document.getElementById('inputDescricao').value = item.descricao;
       inputPin.value = item.pin || '';
@@ -1904,7 +2073,7 @@
         listMemberInvites.innerHTML = convites.map(c => {
           const isUsado = c.status === 'Usado';
           const badgeClass = isUsado ? 'bg-stone-200 text-stone-700' : 'bg-emerald-100 text-emerald-800 font-bold';
-          const shareText = `Olá! Te convido a cadastrar seu trabalho na *Vitrine da Esquerda de Taubaté*. Acesse https://vitrinedaesquerda.com.br e use meu código de convite exclusivo: *${c.codigo}*`;
+          const shareText = `Olá! Te convido a cadastrar seu trabalho na *Vitrine da Esquerda*. Acesse https://vitrinedaesquerda.com.br e use meu código de convite exclusivo: *${c.codigo}*`;
           const shareUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
           return `
@@ -1972,6 +2141,10 @@
       btnDeleteFromEditModal.classList.add('hidden');
       inputInviteCode.value = '';
       inputEmail.value = '';
+      if (inputEstado) {
+        inputEstado.value = '';
+        carregarMunicipiosPorUF('');
+      }
       updateSubcategories();
     };
 
@@ -2008,13 +2181,15 @@
       const subcategoria = document.getElementById('inputSubcategoria').value;
       const instagram = document.getElementById('inputInstagram').value.replace('@', '').trim();
       const whatsapp = document.getElementById('inputWhatsapp').value.trim();
-      const cidade = document.getElementById('inputCidade').value;
+      const estado = inputEstado ? inputEstado.value : '';
+      const municipio = (!inputCidadeFallback.classList.contains('hidden') ? inputCidadeFallback.value : document.getElementById('inputCidade').value).trim();
+      const cidade = estado && municipio ? `${municipio} - ${estado}` : municipio;
       const bairro = document.getElementById('inputBairro').value.trim();
       const descricao = document.getElementById('inputDescricao').value.trim();
       const pin = inputPin.value.trim();
       const emailVal = inputEmail.value.trim().toLowerCase();
 
-      if (!nome || !responsavel || !instagram || !whatsapp || !descricao || !pin || !emailVal) {
+      if (!nome || !responsavel || !instagram || !whatsapp || !estado || !municipio || !descricao || !pin || !emailVal) {
         showToast('Por favor, preencha todos os campos obrigatórios, PIN e E-mail.', '⚠️');
         return;
       }
@@ -2096,7 +2271,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `vitrine_esquerda_taubate_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `vitrine_da_esquerda_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -2175,7 +2350,7 @@
         adminInvitesList.innerHTML = convites.map(c => {
           const isUsado = c.status === 'Usado';
           const badgeClass = isUsado ? 'bg-stone-200 text-stone-700' : 'bg-emerald-100 text-emerald-800 font-bold';
-          const shareText = `Olá! Te convido a cadastrar seu negócio/serviço na *Vitrine da Esquerda de Taubaté*. Acesse https://vitrinedaesquerda.com.br e use meu convite exclusivo de administrador: *${c.codigo}*`;
+          const shareText = `Olá! Te convido a cadastrar seu negócio/serviço na *Vitrine da Esquerda*. Acesse https://vitrinedaesquerda.com.br e use meu convite exclusivo de administrador: *${c.codigo}*`;
           const shareUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
           return `
@@ -2640,15 +2815,14 @@
     const muralOfferCat = document.getElementById('muralOfferCat');
     const muralOfferSubcat = document.getElementById('muralOfferSubcat');
     const muralOfferDays = document.getElementById('muralOfferDays');
+    const muralOfferLimit = document.getElementById('muralOfferLimit');
     const muralFlashBadgePreview = document.getElementById('muralFlashBadgePreview');
+    const muralFlashBadgeTag = document.getElementById('muralFlashBadgeTag');
 
     function syncMuralOfferSubcats() {
       const list = muralTaxonomy[muralOfferCat.value] || [];
       muralOfferSubcat.innerHTML = list.map(s => `<option value="${s}">${s}</option>`).join('');
     }
-    const muralOfferLimit = document.getElementById('muralOfferLimit');
-    const muralFlashBadgeTag = document.getElementById('muralFlashBadgeTag');
-
     function syncMuralFlashPreview() {
       const is3Days = Number(muralOfferDays.value) === 3;
       const isOneUse = Number(muralOfferLimit.value) === 1;
