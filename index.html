@@ -44,7 +44,7 @@
     *, *::before, *::after {
       box-sizing: border-box;
     }
-    /* Cupom de Cinema - Mural de Oportunidades */
+    /* Cupom de Cinema - Cupons & Vouchers */
     .cinema-ticket {
       background-color: #f6efe2;
       position: relative;
@@ -88,150 +88,153 @@
       filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35));
     }
       .font-display { font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif; }
+    #drawerBackdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #drawerBackdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #drawerPanel {
+      transform: translateX(-100%);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(90deg, rgba(14, 12, 12, 0.88) 0%, rgba(14, 12, 12, 0.72) 58%, rgba(14, 12, 12, 0.32) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    #drawerBackdrop.open #drawerPanel {
+      transform: translateX(0);
+    }
   </style>
 </head>
 <body class="bg-stone-50 text-stone-800 antialiased min-h-screen flex flex-col selection:bg-red-700 selection:text-white">
 
-  <!-- Header Invertido Limpo -->
-  <header class="sticky top-0 z-40 bg-white text-red-800 border-b border-stone-200 shadow-xs">
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
-      <button type="button" onclick="showLandingView()" class="flex items-center gap-2 text-left cursor-pointer group min-w-0" title="Voltar para a Apresentação">
-        <div class="w-9 h-9 rounded-xl bg-red-800 text-white flex items-center justify-center font-black text-lg shadow-xs shrink-0 group-hover:scale-105 transition-transform">
-          ★
-        </div>
-        <div class="min-w-0 hidden xs:block sm:block">
-          <h1 class="font-display font-bold text-sm sm:text-base tracking-tight leading-tight text-red-800 truncate">
-            Vitrine da Esquerda
-          </h1>
-          <span class="block text-[9px] sm:text-[10px] text-red-600/80 uppercase font-semibold tracking-wider leading-none truncate">
-            Esquerda ajuda Esquerda • Brasil
-          </span>
-        </div>
+  <!-- Header Minimalista Centralizado (☰ à esquerda após entrar + ★ Vitrine da Esquerda ao centro) -->
+  <header class="sticky top-0 z-30 bg-white text-red-800 border-b border-stone-200 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-center relative">
+      <button id="btnHamburger" type="button" onclick="openDrawer()" class="hidden absolute left-3 sm:left-4 w-10 h-10 rounded-xl hover:bg-stone-100 text-stone-900 flex items-center justify-center cursor-pointer transition-colors" title="Abrir menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
       </button>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Aba Entrar na Vitrine -> abre a tela com os cartões -->
-        <button type="button" onclick="showCatalogView()" class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-[11px] sm:text-xs font-extrabold shadow-xs transition-all cursor-pointer">
-          <span>Entrar na Vitrine</span>
-          <span>→</span>
-        </button>
-
-        <!-- Botão Mural (Mural no celular | Mural de Oportunidades no PC) -->
-        <button id="btnTabMural" type="button" onclick="switchToMural()" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-stone-900 text-[11px] sm:text-xs font-extrabold cursor-pointer" title="Mural de Oportunidades">
-          <span id="muralHeaderLockIcon">🔒</span>
-          <span class="sm:hidden">Mural</span>
-          <span class="hidden sm:inline">Mural de Oportunidades</span>
-          <span class="px-1.5 py-0.5 text-[9px] rounded-full bg-red-800 text-white font-extrabold" id="muralBadgeCount">0</span>
-        </button>
-
-        <!-- Botão Gestão (apenas a coroa 👑) -->
-        <button id="btnOpenAdminModal" type="button" onclick="openAdminLoginModal()" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-sm cursor-pointer shrink-0" title="Gestão">
-          <span>👑</span>
-        </button>
-
-        <!-- Botão Cadastrar -->
-        <button id="btnOpenModal" onclick="openModal()" class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-2 rounded-xl bg-red-800 hover:bg-red-900 text-white text-[11px] sm:text-xs font-extrabold shadow-xs transition-all active:scale-95 cursor-pointer">
-          <span>+ Cadastrar</span>
-        </button>
-      </div>
+      <button type="button" onclick="showLandingView()" class="flex items-center gap-2.5 cursor-pointer group" title="Vitrine da Esquerda">
+        <div class="w-8 h-8 rounded-xl bg-red-800 text-white flex items-center justify-center font-black text-base shadow-2xs group-hover:scale-105 transition-transform">★</div>
+        <h1 class="font-display font-bold text-base sm:text-lg tracking-tight text-red-800">Vitrine da Esquerda</h1>
+      </button>
     </div>
   </header>
 
-  <!-- TELA 1: APRESENTAÇÃO INICIAL (SEM CARTÕES EXPOSTOS) -->
-  <div id="viewLanding">
-    <!-- Faixa Preta Centralizada -->
-    <div class="bg-stone-900 text-stone-100 border-b border-stone-800">
-      <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[11px] sm:text-xs font-semibold text-center">
-        <span class="text-red-400 font-extrabold uppercase tracking-wider flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-          Rede de Proteção & Economia Solidária
-        </span>
-        <span class="text-stone-600 hidden sm:inline">|</span>
-        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-stone-200">
-          <span><strong class="text-red-400">01</strong> 100% Gratuito</span>
-          <span class="text-stone-600 hidden sm:inline">•</span>
-          <span><strong class="text-red-400">02</strong> Convite Anti-Boicote</span>
-          <span class="text-stone-600 hidden sm:inline">•</span>
-          <span><strong class="text-red-400">03</strong> Contato Direto Sem Taxas</span>
-          <span class="text-stone-600 hidden sm:inline">•</span>
-          <span><strong class="text-red-400">04</strong> Todo o Brasil</span>
+  <!-- Menu Lateral Deslizante Translúcido (estilo streaming) -->
+  <div id="drawerBackdrop" onclick="if(event.target === this) closeDrawer()" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs">
+    <aside id="drawerPanel" class="w-72 sm:w-80 max-w-[82vw] h-full text-white flex flex-col shadow-2xl">
+      <div class="px-5 pt-4 pb-3 flex items-center gap-3">
+        <button type="button" onclick="closeDrawer()" class="w-9 h-9 rounded-xl hover:bg-white/10 text-white flex items-center justify-center cursor-pointer transition-colors" title="Fechar menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-md bg-red-700 text-white text-xs font-black flex items-center justify-center">★</span>
+          <span class="font-display font-bold text-sm tracking-tight">Vitrine da Esquerda</span>
         </div>
       </div>
+
+      <div class="flex-1 overflow-y-auto px-5 pb-4 space-y-6">
+        <nav class="space-y-1 pt-2">
+          <button type="button" onclick="closeDrawer(); openModal();" class="w-full text-left py-2.5 text-base font-bold text-white/95 hover:text-white transition-colors cursor-pointer block">
+            Cadastrar Negócio
+          </button>
+          <button type="button" onclick="showLandingView(); closeDrawer();" class="w-full text-left py-2.5 text-base font-bold text-white/90 hover:text-white transition-colors cursor-pointer block">
+            Quem Somos
+          </button>
+          <button type="button" onclick="showCatalogView(); closeDrawer();" class="w-full text-left py-2.5 text-base font-bold text-white hover:text-red-400 transition-colors cursor-pointer block">
+            Vitrine da Esquerda
+          </button>
+          <button id="btnTabMural" type="button" onclick="closeDrawer(); switchToMural();" class="w-full text-left py-2.5 text-base font-bold text-white/90 hover:text-amber-300 transition-colors cursor-pointer flex items-center justify-between">
+            <span>Cupons & Vouchers</span>
+            <span class="flex items-center gap-1 text-xs">
+              <span id="muralHeaderLockIcon">🔒</span>
+              <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-red-700 text-white font-extrabold" id="muralBadgeCount">0</span>
+            </span>
+          </button>
+        </nav>
+
+        <div class="border-t border-white/15"></div>
+
+        <div class="space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-white/40 pb-1">Categorias da Vitrine</div>
+          <button type="button" onclick="filterFromDrawer('todas')" class="w-full text-left py-2 text-sm font-medium text-white/80 hover:text-white cursor-pointer block">Todas as Categorias</button>
+          <button type="button" onclick="filterFromDrawer('ALIMENTAÇÃO')" class="w-full text-left py-2 text-sm font-medium text-white/80 hover:text-white cursor-pointer block">Alimentação</button>
+          <button type="button" onclick="filterFromDrawer('SAÚDE')" class="w-full text-left py-2 text-sm font-medium text-white/80 hover:text-white cursor-pointer block">Saúde</button>
+          <button type="button" onclick="filterFromDrawer('SERVIÇOS GERAIS')" class="w-full text-left py-2 text-sm font-medium text-white/80 hover:text-white cursor-pointer block">Serviços Gerais</button>
+          <button type="button" onclick="filterFromDrawer('CONSTRUÇÃO')" class="w-full text-left py-2 text-sm font-medium text-white/80 hover:text-white cursor-pointer block">Construção & Obras</button>
+          <button type="button" onclick="filterFromDrawer('COMÉRCIO')" class="w-full text-left py-2 text-sm font-medium text-white/80 hover:text-white cursor-pointer block">Comércio & Lojas</button>
+          <button type="button" onclick="filterFromDrawer('DIREITO')" class="w-full text-left py-2 text-sm font-medium text-white/80 hover:text-white cursor-pointer block">Direito & Contabilidade</button>
+          <button type="button" onclick="filterFromDrawer('EDUCAÇÃO')" class="w-full text-left py-2 text-sm font-medium text-white/80 hover:text-white cursor-pointer block">Educação</button>
+          <button type="button" onclick="filterFromDrawer('TECNOLOGIA')" class="w-full text-left py-2 text-sm font-medium text-white/80 hover:text-white cursor-pointer block">Tecnologia & Comunicação</button>
+          <button type="button" onclick="filterFromDrawer('BELEZA')" class="w-full text-left py-2 text-sm font-medium text-white/80 hover:text-white cursor-pointer block">Beleza</button>
+          <button type="button" onclick="filterFromDrawer('ARTE')" class="w-full text-left py-2 text-sm font-medium text-white/80 hover:text-white cursor-pointer block">Arte & Cultura</button>
+          <button type="button" onclick="filterFromDrawer('AGRO & PETS')" class="w-full text-left py-2 text-sm font-medium text-white/80 hover:text-white cursor-pointer block">Agro & Pets</button>
+          <button type="button" onclick="filterFromDrawer('IMÓVEIS')" class="w-full text-left py-2 text-sm font-medium text-white/80 hover:text-white cursor-pointer block">Imóveis</button>
+        </div>
+      </div>
+
+      <!-- Rodapé do Painel Lateral: Admin -->
+      <div class="px-5 py-3.5 border-t border-white/15">
+        <button id="btnOpenAdminModal" type="button" onclick="closeDrawer(); openAdminLoginModal();" class="w-full text-left py-1.5 text-sm font-bold text-white/80 hover:text-amber-300 transition-colors cursor-pointer flex items-center gap-2">
+          <span>👑</span>
+          <span>Admin</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- TELA 1: QUEM SOMOS / APRESENTAÇÃO INICIAL (1ª VISITA) -->
+  <div id="viewLanding">
+    <div class="bg-stone-900 text-stone-200 py-2 px-4 text-center text-[11px] sm:text-xs font-semibold">
+      <span class="text-red-400 font-bold">★ 100% Gratuito</span>
+      <span class="mx-2 text-stone-600">•</span>
+      <span>Contato Direto Sem Taxas</span>
+      <span class="mx-2 text-stone-600">•</span>
+      <span>Todo o Brasil</span>
     </div>
 
-    <!-- Hero em Fundo Branco com Fonte Preta -->
-    <section class="bg-white text-stone-900 pt-10 pb-10 px-4 border-b border-stone-200 text-center">
-      <div class="max-w-4xl mx-auto space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-xs font-semibold text-red-800">
-          <span>✊</span>
-          <span>Economia Popular & Apoio Mútuo em Todo o Brasil</span>
-        </div>
-        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-stone-900">
-          Encontre profissionais, serviços e comércios do nosso campo.
+    <section class="bg-white border-b border-stone-200 py-10 px-4 text-center">
+      <div class="max-w-2xl mx-auto space-y-4">
+        <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-stone-900 leading-tight">
+          Fortaleça negócios e profissionais do nosso campo.
         </h2>
-        <p class="text-stone-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-          Nascemos como resposta prática às listas de boicote. Aqui você contrata direto pelo WhatsApp sem taxas, fortalece quem está do mesmo lado e ainda acessa benefícios no Mural.
+        <p class="text-stone-600 text-sm max-w-xl mx-auto">
+          Uma vitrine colaborativa contra boicotes. Encontre serviços de confiança ou divulgue seu trabalho grátis.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <button type="button" onclick="showCatalogView()" class="px-6 py-3 rounded-xl bg-red-800 hover:bg-red-900 text-white text-sm font-extrabold shadow-sm cursor-pointer">
-            Entrar e Ver Catálogo →
+          <button type="button" onclick="showCatalogView()" class="px-6 py-3 rounded-xl bg-red-800 hover:bg-red-900 text-white text-sm font-extrabold shadow-xs cursor-pointer">
+            Vitrine da Esquerda
           </button>
-          <button type="button" onclick="openInviteRequestModal()" class="px-5 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-200 text-stone-800 text-sm font-bold cursor-pointer">
-            🎟️ Solicitar código de convite
+          <button id="btnOpenModal" type="button" onclick="openModal()" class="px-5 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-200 text-stone-800 text-sm font-bold cursor-pointer">
+            Cadastrar grátis
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Funil em 3 Abas -->
-    <section class="max-w-6xl mx-auto px-4 py-10">
-      <div class="mb-5">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-red-800">Entenda em 10 segundos</span>
-        <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 mt-1">Uma rede, três formas de participar</h3>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden">
-        <div class="grid grid-cols-1 sm:grid-cols-3 border-b border-stone-200 bg-stone-100/70">
-          <button type="button" onclick="selectLandingTab('divulgar')" id="ltab-divulgar" class="ltab-btn flex items-center gap-3 px-5 py-4 text-left border-b sm:border-b-0 sm:border-r border-stone-200 bg-stone-900 text-white cursor-pointer">
-            <span class="text-xs font-mono font-bold text-red-400">01</span>
-            <div>
-              <div class="text-sm font-extrabold">Quero divulgar meu trabalho</div>
-              <div class="text-[11px] text-stone-300">Cartão público + cupons no Mural</div>
-            </div>
-          </button>
-          <button type="button" onclick="selectLandingTab('contratar')" id="ltab-contratar" class="ltab-btn flex items-center gap-3 px-5 py-4 text-left border-b sm:border-b-0 sm:border-r border-stone-200 hover:bg-white text-stone-700 cursor-pointer">
-            <span class="text-xs font-mono font-bold text-red-800">02</span>
-            <div>
-              <div class="text-sm font-extrabold">Quero contratar e apoiar</div>
-              <div class="text-[11px] text-stone-500">Busca por Estado, Cidade e área</div>
-            </div>
-          </button>
-          <button type="button" onclick="selectLandingTab('mural')" id="ltab-mural" class="ltab-btn flex items-center gap-3 px-5 py-4 text-left hover:bg-white text-stone-700 cursor-pointer">
-            <span class="text-xs font-mono font-bold text-red-800">03</span>
-            <div>
-              <div class="text-sm font-extrabold">Mural de Oportunidades</div>
-              <div class="text-[11px] text-stone-500">Gratuito para membros</div>
-            </div>
-          </button>
+    <section class="max-w-5xl mx-auto px-4 py-8">
+      <div class="bg-white rounded-3xl border border-stone-200 shadow-xs overflow-hidden">
+        <div class="grid grid-cols-3 border-b border-stone-200 bg-stone-100/70 text-center sm:text-left">
+          <button type="button" onclick="selectLandingTab('divulgar')" id="ltab-divulgar" class="ltab-btn px-3 sm:px-5 py-3.5 text-xs sm:text-sm font-extrabold bg-stone-900 text-white border-r border-stone-200 cursor-pointer">01. Divulgar</button>
+          <button type="button" onclick="selectLandingTab('contratar')" id="ltab-contratar" class="ltab-btn px-3 sm:px-5 py-3.5 text-xs sm:text-sm font-extrabold text-stone-700 hover:bg-white border-r border-stone-200 cursor-pointer">02. Contratar</button>
+          <button type="button" onclick="selectLandingTab('cupons')" id="ltab-cupons" class="ltab-btn px-3 sm:px-5 py-3.5 text-xs sm:text-sm font-extrabold text-stone-700 hover:bg-white cursor-pointer">03. Cupons & Vouchers</button>
         </div>
-        <div id="landingFunnelContent" class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"></div>
+        <div id="landingFunnelContent" class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"></div>
       </div>
     </section>
   </div>
 
-  <!-- TELA 2: CATÁLOGO COM OS CARTÕES (SÓ APARECE AO CLICAR EM ENTRAR NA VITRINE) -->
+  <!-- TELA 2: CATÁLOGO COMPLETO COM TODOS OS CARTÕES, FOTOS E FILTROS -->
   <div id="publicCatalogWrapper" class="hidden">
-    <div class="bg-white border-b border-stone-200 py-3.5 px-4">
-      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="font-display text-base sm:text-lg font-bold text-stone-900">Catálogo Oficial da Vitrine</h2>
-          <p class="text-xs text-stone-500">Busque por serviço, Estado e Cidade — contato direto sem intermediários.</p>
-        </div>
-        <button type="button" onclick="showLandingView()" class="text-xs font-bold text-red-800 hover:underline cursor-pointer">
-          ← Voltar para a apresentação
-        </button>
-      </div>
-    </div>
   <!-- Main Content -->
   <main class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full space-y-6">
 
@@ -397,7 +400,7 @@
       <div class="bg-amber-50 border border-amber-300/90 rounded-2xl px-4 py-3 flex items-start gap-2.5 text-xs text-amber-950 shadow-2xs">
         <span class="text-base leading-none mt-0.5">🧪</span>
         <p class="leading-relaxed">
-          <strong>Mural de Oportunidades (Versão Beta):</strong> Esta área ainda não é definitiva e está em fase de testes com a comunidade. Atualizações, ajustes visuais e melhorias nas regras podem acontecer ao longo dos próximos dias.
+          <strong>Cupons & Vouchers (Versão Beta):</strong> Esta área ainda não é definitiva e está em fase de testes com a comunidade. Atualizações, ajustes visuais e melhorias nas regras podem acontecer ao longo dos próximos dias.
         </p>
       </div>
 
@@ -444,10 +447,10 @@
                 ✊ Acesso exclusivo para inscritos na Vitrine
               </div>
               <h3 class="text-lg sm:text-xl font-extrabold text-stone-900">
-                Para ver e aproveitar as ofertas do Mural de Oportunidades, faça sua inscrição na Vitrine primeiro
+                Para ver e aproveitar as ofertas do Cupons & Vouchers, faça sua inscrição na Vitrine primeiro
               </h3>
               <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                O Mural de Oportunidades é reservado para quem já tem seu serviço, comércio ou habilidade cadastrada no nosso catálogo. Assim, garantimos que toda troca aconteça entre membros verificados com segurança pelo PIN.
+                O Cupons & Vouchers é reservado para quem já tem seu serviço, comércio ou habilidade cadastrada no nosso catálogo. Assim, garantimos que toda troca aconteça entre membros verificados com segurança pelo PIN.
               </p>
 
               <div class="pt-1">
@@ -500,7 +503,7 @@
       <div class="bg-amber-50 border border-amber-300/90 rounded-2xl px-4 py-2.5 flex items-start gap-2.5 text-xs text-amber-950 shadow-2xs">
         <span class="text-base leading-none mt-0.5">🧪</span>
         <p class="leading-relaxed">
-          <strong>Versão Beta:</strong> O Mural de Oportunidades está em fase experimental — novas melhorias, ajustes de formato e atualizações poderão acontecer nos próximos dias.
+          <strong>Versão Beta:</strong> O Cupons & Vouchers está em fase experimental — novas melhorias, ajustes de formato e atualizações poderão acontecer nos próximos dias.
         </p>
       </div>
 
@@ -527,7 +530,7 @@
       <!-- Busca e Filtros do Mural -->
       <div class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-xs space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <input id="muralSearchInput" type="text" placeholder="Buscar no Mural de Oportunidades..." class="w-full sm:w-auto sm:flex-1 min-w-0 px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-600">
+          <input id="muralSearchInput" type="text" placeholder="Buscar no Cupons & Vouchers..." class="w-full sm:w-auto sm:flex-1 min-w-0 px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-600">
           <div class="text-xs font-bold text-stone-600 bg-stone-100 px-3 py-2 rounded-xl shrink-0">
             <span id="muralVisibleCount">0</span> ofertas ativas
           </div>
@@ -731,7 +734,7 @@
               <p class="text-[11px] text-emerald-700">Você pode gerar convites para amigos de confiança cadastrarem na vitrine.</p>
             </div>
             <button type="button" id="btnGenerateInvite" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition-all active:scale-95 shadow-2xs shrink-0 cursor-pointer">
-              + Gerar Convite
+              Gerar Convite
             </button>
           </div>
           <div id="listMemberInvites" class="space-y-1.5 pt-1 text-xs">
@@ -887,39 +890,15 @@
     </div>
   </div>
 
-  <!-- Modal Solicitação de Convite (Triagem Pública) -->
-  <div id="modalInviteRequest" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 border border-stone-200 space-y-4 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display text-lg font-bold text-stone-900">Solicitar Código de Convite</h3>
-        <button type="button" onclick="closeInviteRequestModal()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-500 hover:bg-stone-200 flex items-center justify-center cursor-pointer">✕</button>
-      </div>
-      <p class="text-xs text-stone-600 leading-relaxed">
-        Para proteger a rede contra boicotes sem sobrecarregar os administradores, preencha os dados abaixo. Após validação rápida, seu convite é liberado.
-      </p>
-      <form id="formInviteRequest" class="space-y-3">
-        <input type="text" id="reqNome" required placeholder="Seu nome completo *" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm">
-        <input type="text" id="reqCidadeUf" required placeholder="Cidade / Estado (ex: Campinas - SP) *" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm">
-        <input type="text" id="reqTrabalho" required placeholder="Serviço ou negócio que quer divulgar *" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm">
-        <input type="text" id="reqInstagram" required placeholder="Instagram ou rede social pública (para análise) *" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm">
-        <input type="email" id="reqEmail" required placeholder="E-mail para receber o convite *" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm">
-        <input type="tel" id="reqWhatsapp" placeholder="WhatsApp (opcional)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm">
-        <button type="submit" id="btnSubmitInviteReq" class="w-full py-3 rounded-xl bg-red-800 hover:bg-red-900 text-white text-sm font-extrabold cursor-pointer">
-          Enviar solicitação para análise →
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal Painel Completo do Administrador (Botão 👑 no topo) -->
+  <!-- Modal Painel Completo do Administrador -->
   <div id="modalAdminPanel" class="fixed inset-0 bg-stone-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4 hidden">
     <div class="bg-stone-100 rounded-3xl shadow-2xl max-w-6xl w-full max-h-[94vh] overflow-y-auto custom-scrollbar border border-stone-200">
       <div class="sticky top-0 z-20 bg-white border-b border-stone-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <span class="w-9 h-9 rounded-xl bg-red-800 text-white flex items-center justify-center text-base font-black">👑</span>
           <div>
-            <h3 class="font-display text-sm sm:text-base font-bold text-stone-900">Painel de Gestão</h3>
-            <p class="text-[11px] text-stone-500">Indicadores, Cupons, Convites & Triagem de Solicitações</p>
+            <h3 class="font-display text-sm sm:text-base font-bold text-stone-900">Painel do Administrador</h3>
+            <p class="text-[11px] text-stone-500">Indicadores, Cupons & Ranking de Indicações</p>
           </div>
         </div>
 
@@ -936,19 +915,17 @@
         </div>
       </div>
 
-      <!-- VISTA A: LOGIN DE GESTÃO -->
       <div id="adminAuthView" class="p-6 max-w-sm mx-auto space-y-3 my-6 bg-white rounded-2xl border border-stone-200">
-        <p class="text-xs text-stone-600">Digite sua senha de gestão para acessar indicadores, triagem e convites:</p>
-        <input type="password" id="inputAdminMasterPin" maxlength="10" placeholder="Senha de gestão" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-700 bg-stone-50">
+        <p class="text-xs text-stone-600">Digite sua senha administrativa para acessar o painel:</p>
+        <input type="password" id="inputAdminMasterPin" maxlength="10" placeholder="Senha administrativa" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-700 bg-stone-50">
         <div class="flex items-center justify-end gap-2 pt-1">
           <button type="button" id="btnCancelAdminAuth" class="px-4 py-2 rounded-xl border border-stone-200 text-stone-600 text-xs font-bold cursor-pointer">Cancelar</button>
           <button type="button" id="btnConfirmAdminAuth" class="px-4 py-2 rounded-xl bg-red-800 hover:bg-red-900 text-white text-xs font-bold cursor-pointer">Acessar</button>
         </div>
       </div>
 
-      <!-- VISTA B: DASHBOARD COMPLETO -->
       <div id="adminDashboardView" class="p-4 sm:p-6 space-y-5 hidden">
-        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="bg-white p-4 rounded-2xl border border-stone-200">
             <div class="text-[10px] font-bold text-stone-500 uppercase">Cliques Totais</div>
             <div id="admKpiCliques" class="font-display text-2xl font-bold text-stone-900 mt-1">0</div>
@@ -966,42 +943,25 @@
             <div class="text-[10px] font-bold text-stone-500 uppercase">Cliques em Cupons</div>
             <div id="admKpiCupons" class="font-display text-2xl font-bold text-stone-900 mt-1">0</div>
           </div>
-          <div class="col-span-2 lg:col-span-1 bg-amber-50 p-4 rounded-2xl border border-amber-200">
-            <div class="text-[10px] font-bold text-amber-900 uppercase">Solicitações Pendentes</div>
-            <div id="admKpiPendentes" class="font-display text-2xl font-bold text-amber-900 mt-1">0</div>
-          </div>
-        </div>
-
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 class="font-display text-sm sm:text-base font-bold text-stone-900">Solicitações de Convite (Triagem)</h4>
-              <p class="text-[11px] text-stone-500">Analise o perfil e aprove enviando o código por e-mail automático ou WhatsApp.</p>
-            </div>
-            <button type="button" onclick="loadAdminDashboard(currentAdminPeriod)" class="text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer">↻ Atualizar</button>
-          </div>
-          <div id="admRequestsList" class="space-y-2.5">
-            <p class="text-xs text-stone-400 italic">Carregando solicitações...</p>
-          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-3">
             <div class="flex items-center justify-between">
-              <h4 class="font-display text-sm font-bold text-stone-900">Envios por Pessoa</h4>
-              <button type="button" id="btnAdminGenerateInvite" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px] cursor-pointer">+ Gerar Convite</button>
+              <h4 class="font-display text-sm font-bold text-stone-900">🏆 Indicações por Pessoa</h4>
+              <button type="button" id="btnAdminGenerateInvite" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px] cursor-pointer">Gerar Código</button>
             </div>
             <div id="admRankingList" class="space-y-2 text-xs"></div>
           </div>
 
           <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-3">
-            <h4 class="font-display text-sm font-bold text-stone-900">Cliques & Resgates em Cupons</h4>
+            <h4 class="font-display text-sm font-bold text-stone-900">🎟️ Cliques & Resgates em Cupons</h4>
             <div id="admCuponsList" class="space-y-2 text-xs"></div>
           </div>
 
           <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-3">
             <div class="flex items-center justify-between">
-              <h4 class="font-display text-sm font-bold text-stone-900">Convites Recentes</h4>
+              <h4 class="font-display text-sm font-bold text-stone-900">Códigos de Indicação</h4>
               <button type="button" id="btnRefreshAdminInvites" class="text-[11px] text-stone-400 hover:text-stone-700 cursor-pointer">↻</button>
             </div>
             <div id="adminInvitesList" class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar text-xs"></div>
@@ -1024,12 +984,12 @@
     </div>
   </div>
 
-  <!-- Modal Publicar no Mural de Oportunidades -->
+  <!-- Modal Publicar no Cupons & Vouchers -->
   <div id="modalNewMuralOffer" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 border border-stone-100 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-base font-extrabold text-stone-900">Publicar no Mural de Oportunidades</h3>
+          <h3 class="text-base font-extrabold text-stone-900">Publicar no Cupons & Vouchers</h3>
           <p class="text-xs text-stone-500">Apenas ofertas reais, descontos, permutas, doações ou pedidos de ajuda.</p>
         </div>
         <button id="btnCloseNewMuralOffer" type="button" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold cursor-pointer">✕</button>
@@ -1124,14 +1084,26 @@
   <script>
 
     // =========================================================================
-    // NAVEGAÇÃO (APRESENTAÇÃO -> CATÁLOGO), FUNIL, TRIAGEM & ANALYTICS
+    // MENU LATERAL ESTILO STREAMING, FLUXO 1ª VISITA VS CADASTRADO & ANALYTICS
     // =========================================================================
     const vitrineSessionId = 'S' + Math.random().toString(36).slice(2, 10);
     const vitrineVisitStart = Date.now();
     let currentAdminPeriod = 'semanal';
     let currentAdminMasterPin = '';
 
+    window.openDrawer = function() {
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeDrawer = function() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.body.style.overflow = '';
+    };
+
     window.showCatalogView = function() {
+      localStorage.setItem('vitrine_is_member', '1');
+      document.getElementById('btnHamburger').classList.remove('hidden');
       document.getElementById('muralSection').classList.add('hidden');
       document.getElementById('viewLanding').classList.add('hidden');
       document.getElementById('publicCatalogWrapper').classList.remove('hidden');
@@ -1145,11 +1117,27 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
+    window.filterFromDrawer = function(cat) {
+      showCatalogView();
+      closeDrawer();
+      const pill = Array.from(document.querySelectorAll('.cat-pill')).find(p => p.getAttribute('data-cat') === cat);
+      if (pill) pill.click();
+    };
+
     window.openAdminLoginModal = function() {
       document.getElementById('adminPeriodBar').classList.add('hidden');
       document.getElementById('btnExportCSV').classList.add('hidden');
       openAdminModal();
     };
+
+    // Ao carregar: se já for membro/recorrente, entra direto na Vitrine com o menu lateral ativo!
+    document.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('vitrine_is_member') === '1' || localStorage.getItem('vitrine_mural_session')) {
+        document.getElementById('btnHamburger').classList.remove('hidden');
+        document.getElementById('viewLanding').classList.add('hidden');
+        document.getElementById('publicCatalogWrapper').classList.remove('hidden');
+      }
+    });
 
     function trackEvent(tipo, alvoId = '', alvoNome = '', duracaoSegundos = 0) {
       try {
@@ -1192,45 +1180,131 @@
 
     const landingTabsContent = {
       divulgar: `
-        <div class="lg:col-span-5 space-y-4">
-          <h3 class="font-display text-lg sm:text-xl font-bold text-stone-900">Cartão público + cupons no Mural em um só lugar.</h3>
-          <div class="space-y-2.5 text-xs sm:text-sm text-stone-700">
-            <div class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-lg bg-red-100 text-red-800 font-extrabold text-xs flex items-center justify-center shrink-0">1</span><span><strong>Entre com convite:</strong> proteção por afinidade contra boicotes.</span></div>
-            <div class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-lg bg-red-100 text-red-800 font-extrabold text-xs flex items-center justify-center shrink-0">2</span><span><strong>Monte seu cartão com PIN:</strong> escolha Estado, Cidade, foto e contatos.</span></div>
-            <div class="flex items-start gap-2.5"><span class="w-6 h-6 rounded-lg bg-red-100 text-red-800 font-extrabold text-xs flex items-center justify-center shrink-0">3</span><span><strong>Publique cupons no Mural:</strong> descontos e ofertas exclusivas para membros.</span></div>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button type="button" onclick="openModal()" class="px-4 py-2 rounded-xl bg-red-800 hover:bg-red-900 text-white text-xs font-extrabold cursor-pointer">+ Cadastrar meu trabalho</button>
-            <button type="button" onclick="openInviteRequestModal()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold cursor-pointer">Solicitar convite</button>
-          </div>
+        <div class="lg:col-span-6 space-y-3">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">100% Gratuito</div>
+          <h4 class="font-display text-lg font-bold text-stone-900">Seu trabalho visível sem taxas</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-stone-700">
+            <li><strong>1. Cadastre grátis em 1 minuto:</strong> sem precisar de convite, preenchendo seus dados, Estado e Cidade.</li>
+            <li><strong>2. Defina seu PIN pessoal:</strong> edite foto, descrição ou contatos a qualquer momento com autonomia.</li>
+            <li><strong>3. Receba contatos diretos:</strong> clientes chamam no WhatsApp, seguem no Instagram e compartilham seu cartão.</li>
+          </ul>
+          <button type="button" onclick="openModal()" class="mt-1 px-4 py-2 rounded-xl bg-red-800 hover:bg-red-900 text-white text-xs font-extrabold cursor-pointer">Cadastrar agora</button>
         </div>
-        <div class="lg:col-span-7 bg-stone-100 rounded-2xl p-4 border border-stone-200 space-y-3">
-          <div class="flex items-center justify-between text-[10px] font-bold text-stone-500 uppercase"><span>1. Cartão no Catálogo Público</span><span class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">100% Gratuito</span></div>
-          <div class="bg-white rounded-2xl p-3.5 border border-stone-200 shadow-xs space-y-2">
-            <div class="flex items-center justify-between text-[10px]"><span class="px-2 py-0.5 rounded-full bg-red-50 text-red-800 font-bold border border-red-200">SERVIÇOS • Design & Web</span><span class="bg-stone-100 px-2 py-0.5 rounded font-semibold">📍 Sua Cidade - UF</span></div>
-            <div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-red-100 text-red-800 font-black flex items-center justify-center">★</div><div><div class="font-bold text-xs text-stone-900">Seu Negócio ou Serviço Aqui</div><div class="text-[11px] text-stone-500">WhatsApp e Instagram em 1 clique</div></div></div>
+        <div class="lg:col-span-6 bg-stone-100 rounded-2xl p-4 border border-stone-200 space-y-2">
+          <div class="flex items-center justify-between text-[10px] font-bold text-stone-500 uppercase">
+            <span>Exemplo fiel do Cartão</span>
+            <span class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Catálogo Público</span>
           </div>
-          <div class="flex items-center justify-between text-[10px] font-bold text-stone-500 uppercase pt-1"><span>2. Cupom no Mural de Oportunidades</span><span class="text-red-800 bg-red-100 px-2 py-0.5 rounded-full">Gratuito para Membros</span></div>
-          <div class="bg-white rounded-2xl border-2 border-stone-300 shadow-xs overflow-hidden">
-            <div class="grid grid-cols-12 bg-red-700 text-white text-[9px] font-black"><div class="col-span-4 px-2 py-1 border-r border-dashed border-white/50 text-center">CUPOM DESCONTO</div><div class="col-span-8 px-2 py-1 flex justify-around"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div></div>
-            <div class="grid grid-cols-12">
-              <div class="col-span-4 p-2 bg-amber-50 border-r border-dashed border-stone-300 text-center space-y-1"><div class="text-[9px] font-mono font-bold">#0042</div><div class="bg-amber-300 text-red-900 text-[9px] font-black rounded px-1 py-0.5">⚡ 15 dias</div><div class="bg-amber-400 text-stone-950 text-[9px] font-black rounded px-1 py-0.5">Restam 3/3</div></div>
-              <div class="col-span-8 p-2.5 space-y-1.5"><div class="font-black text-xs text-stone-900">20% OFF para membros da rede</div><div class="py-1 rounded-lg bg-red-700 text-white text-center text-[10px] font-black uppercase">🎟️ Pegar Cupom (3/3)</div></div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border bg-red-50 text-red-800 border-red-200">
+                SAÚDE • Psicólogos
+              </span>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] text-stone-600 font-medium bg-stone-100 px-2 py-0.5 rounded-md">📍 Sua Cidade - UF • Centro</span>
+                <span class="p-1 rounded-md bg-stone-100 text-stone-500 text-[10px]" title="Editar com PIN">✏️</span>
+                <span class="p-1 rounded-md bg-stone-100 text-stone-400 text-[10px]" title="Excluir">🗑️</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-800 font-extrabold flex items-center justify-center text-base border border-red-200 shrink-0">S</div>
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-stone-900 text-sm leading-snug">Seu Negócio ou Serviço Aqui</div>
+                <div class="text-[11px] text-stone-500">Por Seu Nome Completo</div>
+              </div>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              • Atendimento presencial e on-line • Especialidades, horários e diferenciais do seu trabalho para a comunidade.
+            </p>
+            <div class="pt-1 border-t border-stone-100 flex items-center gap-1.5">
+              <div class="flex-1 py-2 rounded-xl bg-emerald-600 text-white text-center text-[11px] font-bold">WhatsApp</div>
+              <div class="flex-1 py-2 rounded-xl bg-stone-900 text-white text-center text-[11px] font-bold">Instagram</div>
+              <div class="px-2.5 py-2 rounded-xl bg-stone-100 text-stone-700 text-center text-[11px] font-bold">📤</div>
             </div>
           </div>
         </div>
       `,
       contratar: `
-        <div class="lg:col-span-12 space-y-3">
-          <h3 class="font-display text-lg font-bold text-stone-900">Contrate sem intermediários em todo o Brasil</h3>
-          <p class="text-xs sm:text-sm text-stone-600">Clique em <strong>Entrar na Vitrine →</strong> no topo para abrir os cartões, escolher o Estado e Município e falar direto no WhatsApp ou Instagram.</p>
-          <button type="button" onclick="showCatalogView()" class="px-5 py-2.5 rounded-xl bg-stone-900 text-white text-xs font-extrabold cursor-pointer">Entrar na Vitrine agora →</button>
+        <div class="lg:col-span-6 space-y-3">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-stone-200 text-stone-800 text-[10px] font-extrabold uppercase">Sem cadastro para buscar</div>
+          <h4 class="font-display text-lg font-bold text-stone-900">Busque por Estado e Cidade em todo o Brasil</h4>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Quem precisa contratar não precisa criar conta nem pagar nada. Você encontra profissionais da rede em segundos e negocia direto com quem trabalha.
+          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-stone-700">
+            <li><strong>1. Pesquise pelo serviço:</strong> digite o que precisa (ex: psicóloga, eletricista, doces) ou escolha uma categoria.</li>
+            <li><strong>2. Filtre por Estado → Cidade:</strong> selecione seu Estado e a lista de municípios abre na hora.</li>
+            <li><strong>3. Ordem rotativa democrática:</strong> ninguém paga para aparecer primeiro — todos os cartões rodam por igual.</li>
+          </ul>
+          <button type="button" onclick="showCatalogView()" class="mt-1 px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-extrabold cursor-pointer">Vitrine da Esquerda</button>
+        </div>
+        <div class="lg:col-span-6 bg-stone-100 rounded-2xl p-4 border border-stone-200 space-y-3">
+          <div class="flex items-center justify-between text-[10px] font-bold text-stone-500 uppercase">
+            <span>Barra de Busca da Vitrine</span>
+            <span class="text-red-800 bg-red-100 px-2 py-0.5 rounded-full">27 Estados • Brasil</span>
+          </div>
+          <div class="bg-white p-3.5 rounded-2xl border border-stone-200 shadow-xs space-y-2.5">
+            <div class="relative">
+              <input type="text" readonly value="Ex: psicóloga, eletricista, confeitaria..." class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-xs text-stone-500">
+              <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="px-3 py-2 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-800 flex items-center justify-between">
+                <span>Estado (UF)</span><span>▾</span>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs font-semibold text-stone-700 flex items-center justify-between">
+                <span>Cidade</span><span>▾</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="px-2.5 py-1.5 rounded-xl bg-stone-100 text-[11px] font-bold text-stone-700">🎲 Ordem Rotativa</span>
+              <button type="button" onclick="showCatalogView()" class="px-3.5 py-1.5 rounded-xl bg-red-800 text-white text-[11px] font-extrabold cursor-pointer">Buscar na Vitrine</button>
+            </div>
+          </div>
         </div>
       `,
-      mural: `
-        <div class="lg:col-span-12 space-y-3">
-          <h3 class="font-display text-lg font-bold text-stone-900">Mural de Oportunidades — Gratuito para Membros</h3>
-          <p class="text-xs sm:text-sm text-stone-600">Clique em <strong>Mural de Oportunidades</strong> no topo e digite o PIN do seu cartão para publicar descontos, ofertas Black November, permutas e mutirões.</p>
+      cupons: `
+        <div class="lg:col-span-6 space-y-3">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-[10px] font-extrabold uppercase">Gratuito para Membros</div>
+          <h4 class="font-display text-lg font-bold text-stone-900">🎟️ Cupons & Vouchers exclusivos da rede</h4>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Quem já tem cartão cadastrado na Vitrine acessa a área de <strong>Cupons & Vouchers</strong> com o próprio PIN para criar e resgatar benefícios reais entre colegas da comunidade.
+          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-stone-700">
+            <li><strong>1. Entre com seu PIN:</strong> acesso rápido e protegido apenas para membros cadastrados.</li>
+            <li><strong>2. Escolha o formato e limite:</strong> publique descontos %, ofertas relâmpago, permutas ou mutirões definindo validade (3 a 30 dias) e limite de vagas (1, 3, 5, 10 ou ilimitado).</li>
+            <li><strong>3. Resgate em 1 clique:</strong> o sistema garante o cupom e já abre o WhatsApp do anunciante com a oferta pronta.</li>
+          </ul>
+          <button type="button" onclick="switchToMural()" class="mt-1 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-extrabold cursor-pointer">Abrir Cupons & Vouchers</button>
+        </div>
+        <div class="lg:col-span-6 bg-stone-100 rounded-2xl p-4 border border-stone-200 space-y-2">
+          <div class="flex items-center justify-between text-[10px] font-bold text-stone-500 uppercase">
+            <span>Exemplo real do Cupom</span>
+            <span class="text-red-800 bg-red-100 px-2 py-0.5 rounded-full">Gratuito para Membros</span>
+          </div>
+          <article class="relative bg-amber-50 rounded-2xl border-2 border-stone-300 shadow-sm overflow-hidden">
+            <div class="grid grid-cols-12 bg-red-700 text-white text-[9px] font-black">
+              <div class="col-span-4 px-2 py-1 border-r border-dashed border-white/50 text-center">CUPOM DESCONTO</div>
+              <div class="col-span-8 px-2 py-1 flex justify-around"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            </div>
+            <div class="grid grid-cols-12">
+              <div class="col-span-4 p-2 bg-amber-100/70 border-r border-dashed border-stone-300 text-center space-y-1">
+                <div class="text-[9px] font-mono font-bold text-stone-700">#0042</div>
+                <div class="ticket-barcode w-full h-4 opacity-80"></div>
+                <div class="bg-amber-300 text-red-900 text-[9px] font-black rounded px-1 py-0.5">⚡ 15 dias</div>
+                <div class="bg-amber-400 text-stone-950 text-[9px] font-black rounded px-1 py-0.5">Restam 3 (3/3)</div>
+              </div>
+              <div class="col-span-7 p-2.5 bg-white space-y-1.5">
+                <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">🏷️ Desconto da Rede</span>
+                <div class="font-black text-xs text-stone-900 leading-snug">20% OFF na 1ª contratação</div>
+                <div class="text-[10px] text-stone-500">📍 Sua Cidade - UF</div>
+                <div class="py-1 rounded-lg bg-red-700 text-white text-center text-[10px] font-black uppercase">🎟️ Pegar Cupom (3/3)</div>
+              </div>
+              <div class="col-span-1 bg-red-700 text-white flex items-center justify-center">
+                <span class="vertical-serial text-[8px] font-mono font-bold opacity-85">#0042</span>
+              </div>
+            </div>
+          </article>
         </div>
       `
     };
@@ -1248,48 +1322,6 @@
       document.getElementById('landingFunnelContent').innerHTML = landingTabsContent[key] || landingTabsContent.divulgar;
     };
     selectLandingTab('divulgar');
-
-    window.openInviteRequestModal = function() {
-      document.getElementById('modalInviteRequest').classList.remove('hidden');
-    };
-    window.closeInviteRequestModal = function() {
-      document.getElementById('modalInviteRequest').classList.add('hidden');
-    };
-
-    document.getElementById('formInviteRequest')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('btnSubmitInviteReq');
-      btn.disabled = true;
-      btn.textContent = 'Enviando...';
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'request_invite',
-            nome: document.getElementById('reqNome').value.trim(),
-            cidadeUf: document.getElementById('reqCidadeUf').value.trim(),
-            trabalho: document.getElementById('reqTrabalho').value.trim(),
-            instagram: document.getElementById('reqInstagram').value.trim(),
-            email: document.getElementById('reqEmail').value.trim(),
-            whatsapp: document.getElementById('reqWhatsapp').value.trim()
-          })
-        });
-        const data = await res.json();
-        if (data.status === 'success') {
-          showToast(data.message || 'Solicitação enviada com sucesso!', '🎟️');
-          document.getElementById('formInviteRequest').reset();
-          closeInviteRequestModal();
-        } else {
-          showToast(data.message || 'Erro ao enviar solicitação.', '⚠️');
-        }
-      } catch (err) {
-        showToast('Erro de conexão.', '⚠️');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Enviar solicitação para análise →';
-      }
-    });
 
     window.loadAdminDashboard = async function(period = 'semanal') {
       currentAdminPeriod = period;
@@ -1317,41 +1349,8 @@
         document.getElementById('admKpiTotal').textContent = `Total ativo: ${data.kpis.totalNegocios}`;
         document.getElementById('admKpiCupons').textContent = data.kpis.cliquesCupons;
 
-        const sols = data.solicitacoes || [];
-        const pendentes = sols.filter(s => s.status === 'Pendente');
-        document.getElementById('admKpiPendentes').textContent = pendentes.length;
-
-        document.getElementById('admRequestsList').innerHTML = sols.length === 0
-          ? '<p class="text-xs text-stone-400">Nenhuma solicitação de convite registrada ainda.</p>'
-          : sols.map(s => {
-              const isPend = s.status === 'Pendente';
-              const isApr = s.status === 'Aprovado';
-              const instaClean = String(s.instagram || '').replace('@', '').trim();
-              const msgZap = encodeURIComponent(`Olá ${s.nome}! Sua solicitação na *Vitrine da Esquerda* foi aprovada. Acesse https://vitrinedaesquerda.com.br e use seu código de convite: *${s.codigoGerado}*`);
-              return `
-                <div class="p-3 rounded-xl border ${isPend ? 'border-stone-200 bg-stone-50' : (isApr ? 'border-emerald-200 bg-emerald-50/40' : 'border-stone-200 bg-stone-100 opacity-60')} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="space-y-0.5 text-xs">
-                    <div class="font-extrabold text-stone-900">${s.nome} <span class="font-semibold text-stone-500">• ${s.cidade}</span> <span class="text-[10px] text-stone-400">(${s.data})</span></div>
-                    <div class="text-stone-700 font-semibold">${s.trabalho}</div>
-                    <div class="flex flex-wrap gap-3 text-[11px] text-stone-500">
-                      <a href="https://instagram.com/${instaClean}" target="_blank" class="text-red-800 font-bold hover:underline">📸 ${s.instagram}</a>
-                      <span>✉️ ${s.email}</span>
-                      ${s.whatsapp ? `<span>📱 ${s.whatsapp}</span>` : ''}
-                    </div>
-                  </div>
-                  <div class="flex flex-wrap gap-1.5 shrink-0">
-                    ${isPend ? `
-                      <button type="button" onclick="adminHandleRequest('${s.id}', 'approve_email')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer">✅ Aprovar & E-mail</button>
-                      <button type="button" onclick="adminHandleRequest('${s.id}', 'approve_zap')" class="px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-[11px] font-bold cursor-pointer">📲 Aprovar & Zap</button>
-                      <button type="button" onclick="adminHandleRequest('${s.id}', 'reject')" class="px-2.5 py-1.5 rounded-lg bg-white border border-stone-200 text-red-700 text-[11px] font-bold cursor-pointer">✕</button>
-                    ` : `<span class="px-2 py-1 rounded-lg text-[11px] font-bold ${isApr ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">${s.status}${s.codigoGerado ? ' • ' + s.codigoGerado : ''}</span>${isApr ? `<a href="https://wa.me/?text=${msgZap}" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">WhatsApp</a>` : ''}`}
-                  </div>
-                </div>
-              `;
-            }).join('');
-
         document.getElementById('admRankingList').innerHTML = (data.rankingConvites || []).length === 0
-          ? '<p class="text-stone-400">Sem convites ainda.</p>'
+          ? '<p class="text-stone-400">Sem indicações ainda.</p>'
           : data.rankingConvites.map(r => `<div class="flex items-center justify-between p-2 rounded-lg bg-stone-50 border border-stone-200"><div><div class="font-bold text-stone-900">${r.nome}</div><div class="text-[10px] text-stone-500">${r.gerados} gerados • ${r.usados} usados</div></div><span class="font-extrabold text-emerald-700">${r.gerados > 0 ? Math.round((r.usados / r.gerados) * 100) : 0}%</span></div>`).join('');
 
         document.getElementById('admCuponsList').innerHTML = (data.cuponsResumo || []).length === 0
@@ -1365,35 +1364,6 @@
         `).join('');
       } catch (err) {
         showToast('Erro ao buscar indicadores do Admin.', '⚠️');
-      }
-    };
-
-    window.adminHandleRequest = async function(requestId, mode) {
-      const action = mode === 'reject' ? 'reject_invite_request' : 'approve_invite_request';
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action,
-            pin: currentAdminMasterPin,
-            requestId,
-            sendEmail: mode === 'approve_email'
-          })
-        });
-        const data = await res.json();
-        if (data.status === 'success') {
-          if (mode === 'approve_zap' && data.codigo) {
-            const txt = encodeURIComponent(`Olá ${data.nome}! Sua solicitação na *Vitrine da Esquerda* foi aprovada. Acesse https://vitrinedaesquerda.com.br e use seu código de convite: *${data.codigo}*`);
-            window.open(`https://wa.me/?text=${txt}`, '_blank');
-          }
-          showToast(mode === 'reject' ? 'Solicitação recusada.' : `Convite ${data.codigo} gerado!`, '✅');
-          loadAdminDashboard(currentAdminPeriod);
-        } else {
-          showToast(data.message || 'Erro ao processar solicitação.', '⚠️');
-        }
-      } catch (err) {
-        showToast('Erro de conexão.', '⚠️');
       }
     };
 
@@ -2459,10 +2429,10 @@
         const restantes = isSpecialAdmin ? 999 : (data.restantes_hoje !== undefined ? data.restantes_hoje : 5);
 
         btnGenerateInvite.disabled = restantes <= 0;
-        btnGenerateInvite.textContent = restantes >= 99 ? '+ Gerar Convite (Ilimitados - Admin)' : (restantes > 0 ? `+ Gerar Convite (${restantes} restantes hoje)` : 'Limite atingido hoje (0)');
+        btnGenerateInvite.textContent = restantes >= 99 ? 'Gerar Convite (Ilimitados - Admin)' : (restantes > 0 ? `Gerar Convite (${restantes} restantes hoje)` : 'Limite atingido hoje (0)');
 
         if (convites.length === 0) {
-          listMemberInvites.innerHTML = '<p class="text-stone-500 text-[11px]">Nenhum convite gerado ainda. Clique em "+ Gerar Convite" acima para convidar amigos!</p>';
+          listMemberInvites.innerHTML = '<p class="text-stone-500 text-[11px]">Nenhum convite gerado ainda. Clique em "Gerar Convite" acima para convidar amigos!</p>';
           return;
         }
 
@@ -2726,7 +2696,7 @@
       }
 
       currentAdminMasterPin = enteredPin;
-      showToast('Painel de Gestão liberado!', '👑');
+      showToast('Painel do Administrador liberado!', '👑');
       adminAuthView.classList.add('hidden');
       adminDashboardView.classList.remove('hidden');
       document.getElementById('adminPeriodBar').classList.remove('hidden');
@@ -2742,7 +2712,7 @@
         const convites = data.invites || [];
 
         if (convites.length === 0) {
-          adminInvitesList.innerHTML = '<p class="text-stone-500 text-xs text-center py-4">Você ainda não gerou convites. Clique em "+ Gerar Convite" acima para emitir seu primeiro convite ilimitado!</p>';
+          adminInvitesList.innerHTML = '<p class="text-stone-500 text-xs text-center py-4">Você ainda não gerou convites. Clique em "Gerar Convite" acima para emitir seu primeiro convite ilimitado!</p>';
           return;
         }
 
@@ -2800,7 +2770,7 @@
         showToast('Erro de conexão ao gerar convite', '⚠️');
       } finally {
         btnAdminGenerateInvite.disabled = false;
-        btnAdminGenerateInvite.textContent = '+ Gerar Convite';
+        btnAdminGenerateInvite.textContent = 'Gerar Convite';
       }
     });
 
@@ -2894,6 +2864,8 @@
       document.getElementById('viewLanding').classList.add('hidden');
       document.getElementById('publicCatalogWrapper').classList.add('hidden');
       document.getElementById('muralSection').classList.remove('hidden');
+      localStorage.setItem('vitrine_is_member', '1');
+      document.getElementById('btnHamburger').classList.remove('hidden');
       document.getElementById('btnTabMural').classList.add('ring-2', 'ring-white');
       updateMuralAuthView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2903,6 +2875,8 @@
       document.getElementById('muralSection').classList.add('hidden');
       document.getElementById('viewLanding').classList.add('hidden');
       document.getElementById('publicCatalogWrapper').classList.remove('hidden');
+      localStorage.setItem('vitrine_is_member', '1');
+      document.getElementById('btnHamburger').classList.remove('hidden');
       document.getElementById('btnTabMural').classList.remove('ring-2', 'ring-white');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -3111,7 +3085,7 @@
               showToast(res.offerStatus === 'Esgotado' ? 'Última vaga garantida! Cupom encerrado automaticamente.' : 'Cupom garantido! Abrindo WhatsApp...', '🎟️');
               if (res.autorWhats) {
                 const cleanW = String(res.autorWhats).replace(/\D/g, '');
-                const msg = `Olá! Garanti o cupom "${res.titulo}" no Mural de Oportunidades da Vitrine da Esquerda!`;
+                const msg = `Olá! Garanti o cupom "${res.titulo}" no Cupons & Vouchers da Vitrine da Esquerda!`;
                 window.open(`https://wa.me/55${cleanW}?text=${encodeURIComponent(msg)}`, '_blank');
               }
               await carregarMuralDaPlanilha();
@@ -3188,7 +3162,7 @@
     document.getElementById('btnLockMuralSession').addEventListener('click', () => {
       saveMuralSession(null);
       updateMuralAuthView();
-      showToast('Você saiu do Mural de Oportunidades.', '🔒');
+      showToast('Você saiu do Cupons & Vouchers.', '🔒');
     });
 
     document.querySelectorAll('#muralCategoryPills .mcat-pill').forEach(pill => {
@@ -3274,7 +3248,7 @@
         });
         const res = await resp.json();
         if (res.status === 'success') {
-          showToast(res.message || 'Cupom publicado no Mural de Oportunidades!', '🎟️');
+          showToast(res.message || 'Cupom publicado no Cupons & Vouchers!', '🎟️');
           modalNewMuralOffer.classList.add('hidden');
           document.getElementById('formNewMuralOffer').reset();
           syncMuralOfferSubcats();
