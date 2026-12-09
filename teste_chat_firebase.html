@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teste Chat & Login — Vitrine da Esquerda</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --mine: #7f1d1d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 12px;
+    }
+    .app {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 24px);
+      overflow: hidden;
+    }
+    header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header h1 { font-size: 1rem; margin: 0; }
+    .badge {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .rooms {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .room-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .room-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+    .msg.mine {
+      background: var(--mine);
+      border-color: #991b1b;
+      align-self: flex-end;
+    }
+    .msg-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .msg-text {
+      font-size: 0.92rem;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .composer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    button.ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .auth-box {
+      padding: 14px 16px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .hidden { display: none !important; }
+    .alert {
+      font-size: 0.8rem;
+      color: #fca5a5;
+      padding: 0 16px 8px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Bate-Papo — Vitrine da Esquerda</h1>
+        <div class="badge" id="user-status">Não conectado</div>
+      </div>
+      <div>
+        <button id="btn-login" class="primary">Entrar com Google</button>
+        <button id="btn-logout" class="ghost hidden">Sair</button>
+      </div>
+    </header>
+
+    <div class="rooms">
+      <button class="room-btn active" data-room="geral"># Geral</button>
+      <button class="room-btn" data-room="politica"># Política &amp; Vale</button>
+      <button class="room-btn" data-room="pautas"># Pautas</button>
+    </div>
+
+    <div id="messages">
+      <div class="badge">Entre com sua conta Google para ler e participar do bate-papo.</div>
+    </div>
+
+    <p id="error-msg" class="alert hidden"></p>
+
+    <form id="chat-form" class="composer hidden">
+      <input id="msg-input" type="text" maxlength="500" placeholder="Escreva sua mensagem..." autocomplete="off" required />
+      <button type="submit" class="primary">Enviar</button>
+    </form>
+
+    <div id="login-hint" class="auth-box">
+      <span class="badge">A Vitrine de Cartões continua separada na Planilha. Aqui roda apenas Login + Chat.</span>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      push,
+      query,
+      limitToLast,
+      onValue,
+      off,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCk-8NHLtLsRdNt7Me5Dt4jDtLNZHd00I4",
+      authDomain: "vitrine-da-esquerda.firebaseapp.com",
+      databaseURL: "https://vitrine-da-esquerda-default-rtdb.firebaseio.com",
+      projectId: "vitrine-da-esquerda",
+      storageBucket: "vitrine-da-esquerda.firebasestorage.app",
+      messagingSenderId: "715155915805",
+      appId: "1:715155915805:web:06f38a3ada6473639472f4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const provider = new GoogleAuthProvider();
+
+    const btnLogin = document.getElementById("btn-login");
+    const btnLogout = document.getElementById("btn-logout");
+    const userStatus = document.getElementById("user-status");
+    const messagesEl = document.getElementById("messages");
+    const chatForm = document.getElementById("chat-form");
+    const msgInput = document.getElementById("msg-input");
+    const loginHint = document.getElementById("login-hint");
+    const errorMsg = document.getElementById("error-msg");
+    const roomButtons = document.querySelectorAll(".room-btn");
+
+    let currentUser = null;
+    let currentRoom = "geral";
+    let activeRef = null;
+
+    function showError(text) {
+      errorMsg.textContent = text;
+      errorMsg.classList.remove("hidden");
+      setTimeout(() => errorMsg.classList.add("hidden"), 4500);
+    }
+
+    // Bloqueia links suspeitos para contas com menos de 48h
+    function isNewAccountWithLink(user, text) {
+      const createdAt = new Date(user.metadata.creationTime).getTime();
+      const hoursSinceSignup = (Date.now() - createdAt) / (1000 * 60 * 60);
+      const hasLink = /(https?:\/\/|www\.|wa\.me\/|t\.me\/|bit\.ly\/)/i.test(text);
+      return hoursSinceSignup < 48 && hasLink;
+    }
+
+    function listenRoom(room) {
+      if (activeRef) off(activeRef);
+      messagesEl.innerHTML = '<div class="badge">Carregando mensagens...</div>';
+      activeRef = query(ref(db, `salas/${room}`), limitToLast(50));
+
+      onValue(activeRef, (snapshot) => {
+        messagesEl.innerHTML = "";
+        if (!snapshot.exists()) {
+          messagesEl.innerHTML = '<div class="badge">Nenhuma mensagem nesta sala ainda.</div>';
+          return;
+        }
+        snapshot.forEach((child) => {
+          const item = child.val();
+          const box = document.createElement("div");
+          box.className = "msg" + (currentUser && item.uid === currentUser.uid ? " mine" : "");
+
+          const meta = document.createElement("div");
+          meta.className = "msg-meta";
+          const author = document.createElement("strong");
+          author.textContent = item.nome || "Membro";
+          const time = document.createElement("span");
+          time.textContent = item.ts ? new Date(item.ts).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "";
+          meta.append(author, time);
+
+          const body = document.createElement("div");
+          body.className = "msg-text";
+          body.textContent = item.texto || "";
+
+          box.append(meta, body);
+          messagesEl.appendChild(box);
+        });
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }, (err) => {
+        showError("Sem permissão ou erro ao ler sala: " + err.message);
+      });
+    }
+
+    btnLogin.addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        showError("Erro ao entrar: " + err.message);
+      }
+    });
+
+    btnLogout.addEventListener("click", () => signOut(auth));
+
+    roomButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        roomButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentRoom = btn.dataset.room;
+        if (currentUser) listenRoom(currentRoom);
+      });
+    });
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const texto = msgInput.value.trim();
+      if (!texto) return;
+
+      if (isNewAccountWithLink(currentUser, texto)) {
+        showError("Contas criadas há menos de 48h não podem enviar links no bate-papo.");
+        return;
+      }
+
+      try {
+        await push(ref(db, `salas/${currentRoom}`), {
+          uid: currentUser.uid,
+          nome: currentUser.displayName || "Membro",
+          texto,
+          ts: serverTimestamp()
+        });
+        msgInput.value = "";
+      } catch (err) {
+        showError("Não foi possível enviar: " + err.message);
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        userStatus.textContent = `Conectado: ${user.displayName || user.email}`;
+        btnLogin.classList.add("hidden");
+        btnLogout.classList.remove("hidden");
+        chatForm.classList.remove("hidden");
+        loginHint.classList.add("hidden");
+        listenRoom(currentRoom);
+      } else {
+        if (activeRef) off(activeRef);
+        userStatus.textContent = "Não conectado";
+        btnLogin.classList.remove("hidden");
+        btnLogout.classList.add("hidden");
+        chatForm.classList.add("hidden");
+        loginHint.classList.remove("hidden");
+        messagesEl.innerHTML = '<div class="badge">Entre com sua conta Google para ler e participar do bate-papo.</div>';
+      }
+    });
+  </script>
+</body>
+</html>
