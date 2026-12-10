@@ -1,0 +1,22 @@
+[
+  {
+    "id": "bom_dia",
+    "label": "Bom dia!",
+    "file": "bom-dia.webp"
+  },
+  {
+    "id": "cafe",
+    "label": "Cafezinho",
+    "file": "cafe.webp"
+  },
+  {
+    "id": "tamo_junto",
+    "label": "Tamo junto!",
+    "file": "tamo-junto.webp"
+  },
+  {
+    "id": "rindo",
+    "label": "Kkkkkk",
+    "file": "rindo.webp"
+  }
+]
